@@ -214,7 +214,7 @@ cd csi_sender && idf.py set-target esp32c6 && idf.py build flash   # second ESP3
 
 ## Repository structure
 
-```
+```raw
 .
 ├── README.md                                   ← you are here (portfolio overview)
 ├── ESP32-CS6-IoT-Sensor-Integration-april-sprint/
@@ -273,7 +273,7 @@ The April sprint focused on **reliable movement‑based detection with close to 
 
 **MHTechFusion** — Alter Weg 16A, Freiburg im Breisgau, 79112, Germany
 
-- **Sardar Hasnain Ali** — CEO / Project Head (Firmware Expert)
+- **Sardar Hasnain Ali** — Project Head
 - **Muhammad Hassan** — Firmware & ML Engineer
 
 *Ownership & originality:* This project and its documentation are original work created by the project team for the ESP32‑CS6 IoT Sensor Integration. All technical descriptions and technology selections were developed independently.
