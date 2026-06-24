@@ -1,0 +1,17 @@
+# M-1 fix: sdkconfig is auto-generated and target-specific.
+# Use sdkconfig.defaults for portable configuration.
+sdkconfig
+sdkconfig.old
+build/
+managed_components/
+dependencies.lock
+
+log_hd_v5_week4_run*.txt
+
+log_hd_v5_week4_run*.txt
+
+week4_test_logs.zip
+
+# Large media files
+*.mp4
+Media/*.mp4

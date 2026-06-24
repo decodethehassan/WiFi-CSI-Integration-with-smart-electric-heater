@@ -1,0 +1,48 @@
+menu "HD Detect — CSI Presence Detection"
+
+    config HD_LOG_VERBOSE
+        bool "Enable verbose per-frame logging (debug only)"
+        default n
+        help
+            When enabled, every CSI frame produces a MOTION log line and every
+            second produces a PRESENCE4_STATUS line. This is useful during
+            development and testing.
+
+            Leave disabled for production firmware. Only occupancy state
+            transitions (PRES6), calibration events (ICAL_*), and 5-second
+            performance snapshots (PERF5) will be logged — these are infrequent
+            and do not affect UART performance.
+
+            With verbose logging disabled, the UART overhead in the CSI
+            callback drops to near zero.
+
+    config HD_CALIB_SAVE_INTERVAL_S
+        int "NVS calibration save interval (seconds)"
+        default 7200
+        range 60 14400
+        help
+            How often to checkpoint slow-drifting calibration state (PP baselines,
+            PCA vectors, online mu_e EMA) to NVS. This is a safety net for
+            unplanned power loss only — all significant calibration events
+            (empty/occupied/night model updates, Platt fitting) trigger an
+            immediate save through their own path regardless of this interval.
+
+            7200 seconds (2 hours) is the default. At this rate the HD module
+            writes to NVS 12 times/day = ~4,380/year, leaving ample flash
+            endurance budget for the main firmware (thermostat settings, logs,
+            schedules, etc.) over 5–10+ years of continuous operation.
+
+            For planned reboots (OTA, factory reset), call hd_checkpoint()
+            before esp_restart() to force an immediate save — the periodic
+            interval does not affect those.
+
+    config HD_MOTION_PRINT_DIV
+        int "MOTION log print divisor (1 = every frame)"
+        default 1
+        range 1 100
+        help
+            Only log every Nth CSI frame as a MOTION line. Has no effect when
+            HD_LOG_VERBOSE is disabled. Increase to 10 or 30 to reduce log
+            volume while still seeing motion trends during testing.
+
+endmenu

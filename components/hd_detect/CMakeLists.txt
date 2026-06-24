@@ -1,0 +1,26 @@
+idf_component_register(
+    SRCS
+        "src/hd_detect.c"
+        "src/hd_preprocess.c"
+        "src/hd_phase.c"
+        "src/hd_subcarrier.c"
+        "src/hd_bg_pca.c"
+        "src/hd_doppler.c"
+        "src/hd_csi_ratio.c"
+        "src/hd_calibration.c"
+        "src/hd_decision.c"
+        "src/hd_sprt.c"
+        "src/hd_install_calib.c"
+        "src/hd_allan.c"
+        "src/lr_model_data.c"
+    INCLUDE_DIRS "include"
+    REQUIRES
+        esp_wifi
+        esp_timer
+        freertos
+        esp_system
+        heap
+        nvs_flash
+        lwip
+        espressif__esp_csi_gain_ctrl
+)
